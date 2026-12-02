@@ -30,6 +30,7 @@ ENTRY = (
 )
 
 MAX_CHARS = 160
+MAX_WORDS = 25
 
 
 def fail(message):
@@ -46,6 +47,13 @@ def main():
     if len(line) > MAX_CHARS:
         return fail(
             "entry is %d characters, over the %d limit" % (len(line), MAX_CHARS)
+        )
+    # The bounty caps the review at 25 words; enforce it here so a
+    # future edit to ENTRY can never silently break that rule.
+    if len(line.split()) > MAX_WORDS:
+        return fail(
+            "entry is %d words, over the %d limit"
+            % (len(line.split()), MAX_WORDS)
         )
     if "\n" in line or "\r" in line:
         return fail("entry must be a single line")
